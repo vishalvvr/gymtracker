@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Gym Tracker — Free Offline Workout & PT Session Log</title>
+  <meta name="description" content="Free offline gym session tracker. Log your PT sessions and self-training workouts. Track exercises with sets, reps, and weights. Installable PWA works without internet.">
+  <meta name="keywords" content="gym tracker, workout log, PT session tracker, fitness tracker, exercise log, personal trainer tracker, free gym app, offline workout tracker">
+  <meta name="author" content="Gym Tracker">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1a1a2e">
+
+  <!-- Apple PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gym Tracker">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Gym Tracker — Free Offline Workout & PT Session Log">
+  <meta property="og:description" content="Track your PT sessions and self-training workouts for free. Offline-first PWA with monthly calendar view, exercise logging, and progress stats.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gymtracker.netlify.app">
+  <meta property="og:image" content="https://gymtracker.netlify.app/icons/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gym Tracker — Free Offline Workout & PT Session Log">
+  <meta name="twitter:description" content="Track your PT sessions and self-training workouts for free. Offline-first PWA with monthly calendar view, exercise logging, and progress stats.">
+  <meta name="twitter:image" content="https://gymtracker.netlify.app/icons/icon-512.png">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gym Tracker",
+    "url": "https://gymtracker.netlify.app",
+    "description": "Free offline gym session tracker. Log PT sessions, self-training workouts, and rest days. Track exercises with sets, reps, and weights. Progressive web app installs on your phone.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Gym Tracker"
+    }
+  }
+  </script>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="canonical" href="https://gymtracker.netlify.app">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#app-main" class="skip-link">Skip to main content</a>
+
+  <main id="app-main">
+    <h1 class="sr-only">Gym Tracker — Free Offline Workout &amp; PT Session Log</h1>
+
+    <!-- SEO hero text — visible to crawlers and screen readers -->
+    <section class="hero-sr" aria-label="About Gym Tracker">
+      <p>Gym Tracker is a free offline-first workout log app. Track your personal training sessions with your PT, log self-training days, and monitor rest days — all in one monthly calendar view. Each workout supports multiple exercises with sets, reps, and weight tracking. Data stays on your device with zero sign-up required. Install it on your phone as a standalone app for quick access.</p>
+    </section>
+
+    <div id="app">
+      <header>
+        <button id="prevMonth" class="icon-btn" aria-label="Previous month">◀</button>
+        <h2 id="monthTitle">June 2026</h2>
+        <button id="nextMonth" class="icon-btn" aria-label="Next month">▶</button>
+        <button id="addWorkout" class="icon-btn add-btn" aria-label="Add workout">+</button>
+      </header>
+
+      <div id="calendar">
+        <div class="day-names" role="row" aria-label="Day of the week">
+          <span role="columnheader" aria-label="Monday">Mon</span>
+          <span role="columnheader" aria-label="Tuesday">Tue</span>
+          <span role="columnheader" aria-label="Wednesday">Wed</span>
+          <span role="columnheader" aria-label="Thursday">Thu</span>
+          <span role="columnheader" aria-label="Friday">Fri</span>
+          <span role="columnheader" aria-label="Saturday">Sat</span>
+          <span role="columnheader" aria-label="Sunday">Sun</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Monthly calendar"></div>
+      </div>
+
+      <footer id="statsBar" role="status" aria-label="Monthly statistics">
+        <span id="ptCount">PT: 0/12</span>
+        <span id="workoutCount">Workouts: 0</span>
+        <span id="streak">Streak: 0</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Day detail modal -->
+  <div id="dayModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="icon-btn close-btn" id="closeDayModal" aria-label="Close">✕</button>
+        <h3 id="dayModalTitle">Date</h3>
+        <button class="icon-btn edit-btn" id="editDay" aria-label="Edit workout">✎</button>
+      </div>
+      <div id="dayDetail" class="day-detail"></div>
+    </div>
+  </div>
+
+  <!-- Edit workout modal -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="icon-btn close-btn" id="closeEditModal" aria-label="Close">✕</button>
+        <h3 id="editModalTitle">Add Workout</h3>
+        <button class="icon-btn delete-btn" id="deleteWorkout" aria-label="Delete workout">🗑</button>
+      </div>
+      <form id="editForm" class="edit-form">
+        <div class="field">
+          <label for="dayType">Day Type</label>
+          <select id="dayType" required>
+            <option value="rest">Rest</option>
+            <option value="self">Self Training</option>
+            <option value="pt">PT Session</option>
+          </select>
+        </div>
+        <div class="field hidden" id="ptSessionField">
+          <label for="ptSessionNumber">PT Session #</label>
+          <select id="ptSessionNumber">
+            <option value="">—</option>
+          </select>
+        </div>
+        <div class="field" id="exercisesField">
+          <label>Exercises</label>
+          <div id="exercisesContainer"></div>
+          <button type="button" class="btn secondary" id="addExercise">+ Add Exercise</button>
+        </div>
+        <div class="field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="2"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="saveWorkout">Save</button>
+          <button type="button" class="btn secondary" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/dexie@3/dist/dexie.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
